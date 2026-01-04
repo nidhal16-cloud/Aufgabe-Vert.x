@@ -1,0 +1,40 @@
+### Create user
+POST http://localhost:8888/users
+Content-Type: application/json
+
+{
+  "username": "Nidhal",
+  "email": "nidhal@test.com"
+}
+
+### Get all users
+GET http://localhost:8888/users
+
+### Get all songs
+GET http://localhost:8888/songs
+
+### Create song
+POST http://localhost:8888/songs
+Content-Type: application/json
+
+{
+  "name": "Numb",
+  "genre": "Rock",
+  "createdAt": "2003-03-25"
+}
+
+### Assign song to user
+
+POST http://localhost:8888/users/2/songs/2
+
+### Get songs of user
+GET http://localhost:8888/users/2/songs
+
+### Remove song from user
+DELETE http://localhost:8888/users/2/songs/2
+
+### Delete song
+DELETE http://localhost:8888/songs/1
+
+### Delete user
+DELETE http://localhost:8888/users/2

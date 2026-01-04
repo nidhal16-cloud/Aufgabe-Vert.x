@@ -1,0 +1,24 @@
+DROP DATABASE IF EXISTS music_service;
+CREATE DATABASE music_service;
+USE music_service;
+
+CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(100) NOT NULL UNIQUE,
+  email VARCHAR(200) NOT NULL UNIQUE
+);
+
+CREATE TABLE songs (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(200) NOT NULL,
+  genre VARCHAR(100) NOT NULL,
+  created_at DATE NOT NULL
+);
+
+CREATE TABLE user_songs (
+  user_id INT NOT NULL,
+  song_id INT NOT NULL,
+  PRIMARY KEY (user_id, song_id),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (song_id) REFERENCES songs(id) ON DELETE CASCADE
+);
